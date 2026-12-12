@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elysium — Minecraft Server</title>
+<meta name="description" content="Elysium: de Minecraft-server. Ranks, crate keys, regels en alle info op één plek.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0b14; --panel:#1a1626; --panel2:#231d33; --line:#000;
+  --gold:#f5c542; --gold-d:#b8891a; --text:#ece6ff; --muted:#a49cbd;
+  --grass:#5dbb3a; --grass-d:#3d8a22; --dirt:#7a5232; --dirt-d:#573a22;
+  --stone:#7d7d7d; --stone-d:#545454; --sky1:#3b2a6b; --sky2:#d9779a;
+  --pix:'Press Start 2P',monospace; --vt:'VT323',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--vt);font-size:22px;line-height:1.35;overflow-x:hidden}
+img{image-rendering:pixelated}
+a{color:var(--gold)}
+h1,h2,h3,.pix{font-family:var(--pix);font-weight:400;letter-spacing:.5px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* ===== Minecraft-style button ===== */
+.btn{font-family:var(--pix);font-size:12px;color:#fff;text-shadow:2px 2px #3f3f3f;cursor:pointer;
+  background:linear-gradient(#8b8b8b,#6f6f6f);border:2px solid #000;padding:12px 18px;position:relative;
+  box-shadow:inset 2px 2px #c6c6c6, inset -2px -3px #555;display:inline-flex;gap:8px;align-items:center;text-decoration:none;transition:filter .1s}
+.btn:hover{filter:brightness(1.15);background:linear-gradient(#8f9bd6,#6a76b8);box-shadow:inset 2px 2px #c5cdf5, inset -2px -3px #45508a}
+.btn:active{transform:translateY(2px)}
+.btn.gold{background:linear-gradient(#f5c542,#d49b1c);color:#3a2400;text-shadow:1px 1px #ffe9a8;box-shadow:inset 2px 2px #fff1b8, inset -2px -3px #8a5f0c}
+.btn.green{background:linear-gradient(#6fd14a,#3d8a22);box-shadow:inset 2px 2px #b5f59a, inset -2px -3px #22560f}
+.btn.sm{font-size:10px;padding:9px 12px}
+
+/* ===== Panels ===== */
+.panel{background:var(--panel);border:3px solid #000;box-shadow:inset 3px 3px #2e2742, inset -3px -3px #0e0b16, 6px 6px 0 #00000066}
+
+/* ===== Nav ===== */
+nav{position:sticky;top:0;z-index:50;background:#0d0b14ee;backdrop-filter:blur(6px);border-bottom:3px solid #000}
+nav .wrap{display:flex;align-items:center;gap:22px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--pix);font-size:16px;color:var(--gold);text-decoration:none;text-shadow:3px 3px #6b4a00}
+.logo .cube{width:30px;height:30px;background:conic-gradient(from 45deg,var(--gold) 0 25%,var(--gold-d) 0 50%,#ffe17a 0 75%,var(--gold-d) 0);border:2px solid #000;transform:rotate(45deg) scale(.8)}
+.links{display:flex;gap:4px;margin-left:auto}
+.links a{font-family:var(--pix);font-size:10px;color:var(--muted);text-decoration:none;padding:10px 10px}
+.links a:hover,.links a.on{color:#fff;text-shadow:0 0 8px var(--gold)}
+#acct{display:flex;align-items:center;gap:10px}
+#acct img{width:36px;height:36px;border:2px solid #000}
+.cartbtn{position:relative}
+.cartbtn .n{position:absolute;top:-8px;right:-8px;background:#e23b3b;color:#fff;font-size:9px;border:2px solid #000;padding:3px 5px}
+.burger{display:none}
+
+/* ===== Hero ===== */
+.hero{position:relative;min-height:640px;overflow:hidden;border-bottom:3px solid #000;
+  background:linear-gradient(180deg,#140f2a 0%,var(--sky1) 40%,#8a4a8f 72%,var(--sky2) 100%)}
+.stars{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(2px 2px at 70% 12%,#fff,transparent),radial-gradient(2px 2px at 45% 22%,#ffeec0,transparent),radial-gradient(2px 2px at 85% 40%,#fff,transparent),radial-gradient(2px 2px at 10% 8%,#fff,transparent),radial-gradient(2px 2px at 58% 45%,#fff,transparent);opacity:.8}
+.moon{position:absolute;right:12%;top:70px;width:72px;height:72px;background:#f3eedb;box-shadow:inset -10px -10px #d8d1b8, 0 0 60px #fff6}
+.cloud{position:absolute;height:24px;background:#ffffffcc;box-shadow:24px -16px 0 #ffffffcc,48px 0 0 #ffffffcc;width:48px;animation:drift 60s linear infinite}
+@keyframes drift{from{transform:translateX(-200px)}to{transform:translateX(110vw)}}
+.island{position:absolute;bottom:-10px;left:0;right:0;height:180px;
+  background:
+   linear-gradient(var(--grass) 0 26px,var(--grass-d) 26px 34px,transparent 34px),
+   repeating-linear-gradient(90deg,var(--dirt) 0 32px,var(--dirt-d) 32px 64px);
+  border-top:3px solid #000}
+.island::after{content:"";position:absolute;inset:34px 0 0;background:repeating-linear-gradient(0deg,transparent 0 32px,#00000022 32px 34px)}
+.hero .wrap{position:relative;z-index:2;padding-top:110px;text-align:center}
+.hero h1{font-size:clamp(34px,7vw,78px);color:var(--gold);text-shadow:4px 4px 0 #6b4a00,8px 8px 0 #000;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.splash{display:inline-block;font-family:var(--pix);color:#ffff55;text-shadow:2px 2px #3f3f00;font-size:13px;transform:rotate(-12deg);animation:pulse .6s ease-in-out infinite alternate;margin-top:14px}
+@keyframes pulse{to{transform:rotate(-12deg) scale(1.1)}}
+.hero p.lead{font-size:28px;max-width:640px;margin:22px auto 30px;color:#f3ecff;text-shadow:2px 2px #000}
+.ipbox{display:inline-flex;align-items:center;gap:0;border:3px solid #000;background:#000a;margin-bottom:22px}
+.ipbox code{font-family:var(--pix);font-size:14px;padding:14px 18px;color:#fff}
+.status{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:8px}
+.status .chip{font-family:var(--pix);font-size:10px;background:#000a;border:2px solid #000;padding:9px 12px}
+.dot{display:inline-block;width:10px;height:10px;background:#55ff55;margin-right:8px;box-shadow:0 0 8px #55ff55;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.4}}
+
+/* ===== Sections ===== */
+section{padding:90px 0}
+.sec-title{text-align:center;margin-bottom:46px}
+.sec-title h2{font-size:clamp(20px,3vw,30px);color:#fff;text-shadow:3px 3px #000}
+.sec-title h2 span{color:var(--gold)}
+.sec-title p{color:var(--muted);margin-top:12px;font-size:24px}
+.grid{display:grid;gap:22px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.feature{padding:26px}
+.feature .ico{width:56px;height:56px;border:3px solid #000;display:grid;place-items:center;font-size:30px;margin-bottom:16px}
+.feature h3{font-size:13px;margin-bottom:10px;color:var(--gold)}
+.feature p{color:var(--muted)}
+.dirtbg{background:repeating-linear-gradient(45deg,#16121f 0 18px,#13101c 18px 36px);border-top:3px solid #000;border-bottom:3px solid #000}
+
+/* ===== Store ===== */
+.tabs{display:flex;justify-content:center;gap:10px;margin-bottom:34px;flex-wrap:wrap}
+.tabs .btn.on{background:linear-gradient(#f5c542,#d49b1c);color:#3a2400;text-shadow:none;box-shadow:inset 2px 2px #fff1b8, inset -2px -3px #8a5f0c}
+.rank{position:relative;padding:0;display:flex;flex-direction:column;transition:transform .15s}
+.rank:hover{transform:translateY(-6px)}
+.rank .head{padding:24px 22px 18px;border-bottom:3px solid #000;text-align:center;position:relative}
+.rank .tag{font-family:var(--pix);font-size:16px;padding:8px 12px;border:3px solid #000;display:inline-block;color:#fff;text-shadow:2px 2px #0006}
+.rank .price{font-family:var(--pix);font-size:22px;margin-top:16px}
+.rank .price small{font-family:var(--vt);font-size:20px;color:var(--muted)}
+.rank .ribbon{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-family:var(--pix);font-size:9px;background:#e23b3b;color:#fff;border:2px solid #000;padding:6px 10px;white-space:nowrap}
+.rank ul{list-style:none;padding:18px 22px;flex:1}
+.rank li{padding:5px 0 5px 28px;position:relative;color:#d8d0ee}
+.rank li::before{content:"";position:absolute;left:4px;top:12px;width:12px;height:12px;background:var(--grass);border:2px solid #000}
+.rank li.new::after{content:"NIEUW";font-family:var(--pix);font-size:7px;color:#ffff55;margin-left:8px}
+.rank .foot{padding:0 22px 22px;display:flex;gap:10px}
+.rank .foot .btn{flex:1;justify-content:center}
+.key{padding:24px;text-align:center}
+.chest{width:96px;height:80px;margin:6px auto 18px;position:relative;border:3px solid #000;animation:bob 2.6s ease-in-out infinite}
+.chest::before{content:"";position:absolute;left:0;right:0;top:0;height:34%;border-bottom:3px solid #000;background:#0003}
+.chest::after{content:"";position:absolute;left:50%;top:22%;width:16px;height:22px;transform:translateX(-50%);background:#ddd;border:3px solid #000}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.key h3{font-size:13px;margin-bottom:8px}
+.key .loot{font-size:19px;color:var(--muted);min-height:76px}
+.qty{display:flex;justify-content:center;align-items:center;gap:8px;margin:16px 0}
+.qty button{width:36px;height:36px;font-family:var(--pix);background:#333;color:#fff;border:2px solid #000;cursor:pointer;box-shadow:inset 2px 2px #555}
+.qty span{font-family:var(--pix);font-size:13px;min-width:34px}
+.note{margin-top:34px;text-align:center;color:var(--muted);font-size:20px}
+
+/* compare table */
+.cmp{width:100%;border-collapse:collapse;margin-top:46px;font-size:21px}
+.cmp th,.cmp td{border:2px solid #000;padding:10px 12px;text-align:center}
+.cmp th{font-family:var(--pix);font-size:10px;background:var(--panel2)}
+.cmp td:first-child{text-align:left;background:var(--panel2);color:#d8d0ee}
+.cmp td{background:var(--panel)}
+.yes{color:#55ff55}.no{color:#ff5555}
+.tablewrap{overflow-x:auto}
+
+/* ===== Info ===== */
+.rules li{list-style:none;padding:14px 16px;border-bottom:2px solid #000;display:flex;gap:14px}
+.rules li b{font-family:var(--pix);font-size:11px;color:var(--gold);min-width:30px;padding-top:4px}
+.faq details{border-bottom:2px solid #000}
+.faq summary{cursor:pointer;padding:16px;font-family:var(--pix);font-size:11px;list-style:none}
+.faq summary::before{content:"▶ ";color:var(--gold)}
+.faq details[open] summary::before{content:"▼ "}
+.faq p{padding:0 16px 16px;color:var(--muted)}
+.staff{text-align:center;padding:22px}
+.staff img{width:72px;height:72px;border:3px solid #000;margin-bottom:12px;background:#000}
+.staff .r{font-family:var(--pix);font-size:9px;margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin-bottom:46px}
+.stat{text-align:center;padding:22px}
+.stat b{font-family:var(--pix);font-size:22px;color:var(--gold);display:block;margin-bottom:8px}
+
+/* ===== Footer ===== */
+footer{background:#08060d;border-top:3px solid #000;padding:46px 0 30px;color:var(--muted)}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer h4{font-family:var(--pix);font-size:11px;color:#fff;margin-bottom:12px}
+footer a{display:block;color:var(--muted);text-decoration:none;padding:2px 0}
+footer a:hover{color:var(--gold)}
+.copy{margin-top:30px;font-size:17px;text-align:center;opacity:.7}
+
+/* ===== Modals / drawer ===== */
+.overlay{position:fixed;inset:0;background:#000b;z-index:90;display:none;align-items:center;justify-content:center;padding:20px}
+.overlay.show{display:flex}
+.modal{width:min(480px,100%);padding:30px;position:relative;max-height:90vh;overflow:auto}
+.modal h3{font-size:15px;margin-bottom:18px;color:var(--gold)}
+.modal .x{position:absolute;top:12px;right:12px}
+.field{display:block;width:100%;font-family:var(--vt);font-size:24px;padding:10px 12px;background:#000;color:#fff;border:3px solid #6f6f6f;outline:none;margin:8px 0 14px}
+.field:focus{border-color:var(--gold)}
+.preview{display:flex;gap:16px;align-items:center;margin:8px 0 18px;min-height:90px}
+.preview img{width:64px;border:0}
+.ms{width:100%;justify-content:center;margin-bottom:14px;background:linear-gradient(#2f2f2f,#1b1b1b);box-shadow:inset 2px 2px #555, inset -2px -3px #000}
+.ms i{display:inline-grid;grid-template-columns:8px 8px;gap:2px}
+.ms i b{width:8px;height:8px;display:block}
+.or{text-align:center;color:var(--muted);margin:6px 0 10px;font-size:18px}
+.small{font-size:17px;color:var(--muted)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);z-index:95;transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column;border-right:none}
+.drawer.show{transform:none}
+.drawer header{padding:22px;border-bottom:3px solid #000;display:flex;justify-content:space-between;align-items:center}
+.drawer header h3{font-size:14px;color:var(--gold)}
+.items{flex:1;overflow:auto;padding:12px 22px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:2px dashed #000}
+.item .rm{background:none;border:none;color:#ff5555;cursor:pointer;font-family:var(--pix);font-size:11px}
+.drawer .sum{padding:22px;border-top:3px solid #000}
+.drawer .sum .tot{display:flex;justify-content:space-between;font-family:var(--pix);font-size:13px;margin-bottom:16px}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(140%);z-index:99;font-family:var(--pix);font-size:11px;padding:14px 18px;background:#212121ee;border:3px solid #000;color:#ffff55;transition:transform .25s;text-align:center}
+.toast.show{transform:translateX(-50%)}
+.toast small{display:block;color:#fff;font-family:var(--vt);font-size:19px;margin-top:6px}
+
+@media (max-width:900px){
+  .links{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;background:#0d0b14;border-bottom:3px solid #000;padding:10px}
+  .links.open{display:flex}
+  .burger{display:inline-flex;margin-left:auto}
+  #acct .name{display:none}
+  footer .cols{grid-template-columns:1fr}
+  .moon{right:6%}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo"><span class="cube"></span>ELYSIUM</a>
+    <div class="links" id="links">
+      <a href="#home">Home</a>
+      <a href="#features">Server</a>
+      <a href="#store">Store</a>
+      <a href="#info">Info</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <button class="btn sm burger" onclick="links.classList.toggle('open')">☰</button>
+    <div id="acct"></div>
+    <button class="btn sm cartbtn" onclick="openCart()">🛒<span class="n" id="cartN">0</span></button>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="stars"></div>
+  <div class="moon"></div>
+  <div class="cloud" style="top:150px;animation-delay:-10s"></div>
+  <div class="cloud" style="top:240px;animation-duration:80s;animation-delay:-40s"></div>
+  <div class="wrap">
+    <h1>ELYSIUM</h1>
+    <div class="splash" id="splash">Nu met custom enchants!</div>
+    <p class="lead">Een survival-wereld waar je samen bouwt, handelt en avonturen beleeft. Jouw verhaal begint hier.</p>
+    <div class="ipbox"><code id="ip">play.elysiummc.nl</code><button class="btn gold" onclick="copyIp()">⧉ KOPIEER IP</button></div>
+    <div class="status">
+      <div class="chip"><span class="dot"></span><span id="online">… spelers online</span></div>
+      <div class="chip">Java & Bedrock</div>
+      <div class="chip">Versie 1.21+</div>
+    </div>
+  </div>
+  <div class="island"></div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-title"><h2>Waarom <span>Elysium</span>?</h2><p>Alles wat een goede SMP nodig heeft, en meer.</p></div>
+    <div class="grid g3">
+      <div class="panel feature"><div class="ico" style="background:#3d8a22">🌲</div><h3>Pure Survival</h3><p>Vanilla-gevoel met handige extra's. Geen pay-to-win: ranks geven gemak en cosmetics, geen oneerlijk voordeel.</p></div>
+      <div class="panel feature"><div class="ico" style="background:#b8891a">💰</div><h3>Spelers-economie</h3><p>Open je eigen shop, handel op de markt en verdien coins met jobs. Prijzen bepaald door de spelers.</p></div>
+      <div class="panel feature"><div class="ico" style="background:#2f5fb8">🛡️</div><h3>Land Claims</h3><p>Bescherm je basis met claims. Nodig vrienden uit en stel zelf in wie wat mag doen.</p></div>
+      <div class="panel feature"><div class="ico" style="background:#8a2fb8">✨</div><h3>Custom Enchants</h3><p>Meer dan 40 unieke enchants die je vindt in crates, dungeons en via de enchant-tafel.</p></div>
+      <div class="panel feature"><div class="ico" style="background:#b82f2f">⚔️</div><h3>Events & Bosses</h3><p>Wekelijkse events, seizoensbosses en bouwwedstrijden met echte prijzen.</p></div>
+      <div class="panel feature"><div class="ico" style="background:#2fb89a">💬</div><h3>Actieve Community</h3><p>Vriendelijke staff, een gezellige Discord en een anti-cheat die zijn werk doet.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="store" class="dirtbg">
+  <div class="wrap">
+    <div class="sec-title"><h2>De <span>Store</span></h2><p>Steun de server en krijg er iets moois voor terug. Alle aankopen zijn permanent tenzij anders vermeld.</p></div>
+    <div class="tabs">
+      <button class="btn on" data-tab="ranks">👑 RANKS</button>
+      <button class="btn" data-tab="keys">🗝️ CRATE KEYS</button>
+    </div>
+    <div id="tab-ranks"><div class="grid g4" id="rankGrid"></div>
+      <div class="tablewrap"><table class="cmp" id="cmp"></table></div>
+    </div>
+    <div id="tab-keys" hidden><div class="grid g4" id="keyGrid"></div></div>
+    <p class="note">🔒 Je moet ingelogd zijn met je Minecraft-account zodat we weten aan wie we de aankoop leveren. Items verschijnen binnen 5 minuten in-game.</p>
+  </div>
+</section>
+
+<section id="info">
+  <div class="wrap">
+    <div class="sec-title"><h2>Server <span>Info</span></h2><p>Alles wat je moet weten voor je joint.</p></div>
+    <div class="stats">
+      <div class="panel stat"><b>2024</b>Online sinds</div>
+      <div class="panel stat"><b>12.000+</b>Unieke spelers</div>
+      <div class="panel stat"><b>24/7</b>Uptime</div>
+      <div class="panel stat"><b>NL/BE</b>Servers in Amsterdam</div>
+    </div>
+    <div class="grid g3" style="align-items:start">
+      <div class="panel" style="grid-column:span 2;min-width:0">
+        <h3 class="pix" style="font-size:13px;padding:18px 16px;border-bottom:3px solid #000;color:var(--gold)">📜 Regels</h3>
+        <ul class="rules">
+          <li><b>01</b>Respecteer iedereen. Geen schelden, discriminatie of bedreigingen.</li>
+          <li><b>02</b>Geen hacks, x-ray, auto-clickers of andere oneerlijke mods.</li>
+          <li><b>03</b>Griefen en stelen buiten PvP-zones is verboden.</li>
+          <li><b>04</b>Geen lag-machines of overdreven grote farms.</li>
+          <li><b>05</b>Geen reclame voor andere servers.</li>
+          <li><b>06</b>Scammen bij handel = ban. Gebruik /trade voor veilige ruil.</li>
+          <li><b>07</b>Bugs gevonden? Meld ze in Discord, misbruik ze niet.</li>
+        </ul>
+      </div>
+      <div class="panel" style="padding:22px">
+        <h3 class="pix" style="font-size:13px;color:var(--gold);margin-bottom:14px">🚀 Zo join je</h3>
+        <p><b>Java:</b> Multiplayer → Server toevoegen → <code class="pix" style="font-size:10px">play.elysiummc.nl</code></p><br>
+        <p><b>Bedrock:</b> Servers → Server toevoegen → zelfde IP, poort <code class="pix" style="font-size:10px">19132</code></p><br>
+        <p class="small">Tip: typ <b>/help</b> in-game voor alle commando's en <b>/kit starter</b> voor je startspullen.</p><br>
+        <a class="btn green" href="#" onclick="toast('Discord-link','Vervang deze link door je eigen invite');return false">💬 JOIN DISCORD</a>
+      </div>
+    </div>
+
+    <div class="sec-title" style="margin-top:80px"><h2>Het <span>Team</span></h2></div>
+    <div class="grid g4" id="staffGrid"></div>
+  </div>
+</section>
+
+<section id="faq" class="dirtbg">
+  <div class="wrap" style="max-width:860px">
+    <div class="sec-title"><h2>Veelgestelde <span>vragen</span></h2></div>
+    <div class="panel faq">
+      <details><summary>Is Elysium gratis?</summary><p>Ja! Iedereen kan gratis spelen. De store is volledig optioneel en helpt ons de servers te betalen.</p></details>
+      <details><summary>Is het pay-to-win?</summary><p>Nee. Ranks geven gemak (meer homes, /craft, /hat) en cosmetics. Gear en economie blijven eerlijk.</p></details>
+      <details><summary>Hoe log ik in op de website?</summary><p>Klik op "Inloggen" en kies "Inloggen met Microsoft" (aanbevolen) of vul je Minecraft-gebruikersnaam in. Zo weten we op welk account je aankopen geleverd moeten worden.</p></details>
+      <details><summary>Ik heb iets gekocht maar niks gekregen.</summary><p>Leveringen duren maximaal 5 minuten. Wees online in-game. Nog steeds niks? Open een ticket in Discord met je bestel-ID.</p></details>
+      <details><summary>Kan ik een rank upgraden?</summary><p>Ja. Je betaalt alleen het verschil tussen je huidige en nieuwe rank. Dat wordt automatisch berekend bij het afrekenen.</p></details>
+      <details><summary>Kan ik spelen op Bedrock (mobiel/console)?</summary><p>Ja, Elysium ondersteunt zowel Java als Bedrock. Bedrock-spelers verbinden op poort 19132.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><a href="#top" class="logo" style="margin-bottom:12px"><span class="cube"></span>ELYSIUM</a>
+        <p>De gezelligste survival-server van de Benelux. Bouwen, handelen en avontuur, samen.</p></div>
+      <div><h4>Navigatie</h4><a href="#store">Store</a><a href="#info">Regels</a><a href="#faq">FAQ</a></div>
+      <div><h4>Support</h4><a href="#faq">Hulp bij aankopen</a><a href="#">Algemene voorwaarden</a><a href="#">Privacy</a></div>
+    </div>
+    <p class="copy">© 2026 Elysium. Niet geaffilieerd met Mojang Studios of Microsoft. Minecraft is een handelsmerk van Mojang AB.</p>
+  </div>
+</footer>
+
+<!-- Login modal -->
+<div class="overlay" id="loginOv">
+  <div class="panel modal">
+    <button class="btn sm x" onclick="closeOv('loginOv')">✕</button>
+    <h3>Inloggen</h3>
+    <button class="btn ms" onclick="msLogin()"><i><b style="background:#f25022"></b><b style="background:#7fba00"></b><b style="background:#00a4ef"></b><b style="background:#ffb900"></b></i> INLOGGEN MET MICROSOFT</button>
+    <div class="or">— of met je gebruikersnaam —</div>
+    <label class="small" for="uname">Minecraft-gebruikersnaam</label>
+    <input class="field" id="uname" maxlength="16" placeholder="bijv. Notch" autocomplete="off">
+    <label class="small"><input type="checkbox" id="bedrock"> Ik speel op Bedrock</label>
+    <div class="preview" id="pv"></div>
+    <button class="btn gold" style="width:100%;justify-content:center" onclick="nameLogin()">▶ DOORGAAN</button>
+    <p class="small" style="margin-top:14px">We vragen nooit je wachtwoord. Microsoft-login verloopt via de officiële Microsoft-pagina.</p>
+  </div>
+</div>
+
+<!-- Rank detail modal -->
+<div class="overlay" id="detailOv"><div class="panel modal" id="detail"></div></div>
+
+<!-- Cart drawer -->
+<div class="overlay" id="cartOv" onclick="closeCart()"></div>
+<aside class="panel drawer" id="cart">
+  <header><h3>🛒 Winkelmand</h3><button class="btn sm" onclick="closeCart()">✕</button></header>
+  <div class="items" id="items"></div>
+  <div class="sum">
+    <div class="tot"><span>Totaal</span><span id="total">€0,00</span></div>
+    <button class="btn gold" style="width:100%;justify-content:center" onclick="checkout()">💳 AFREKENEN</button>
+    <p class="small" style="margin-top:10px;text-align:center">iDEAL · PayPal · Bancontact · Creditcard</p>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= CONFIG — pas hier alles aan ================= */
+const CONFIG = {
+  ip: 'play.elysiummc.nl',
+  // Voor echte Microsoft-login: zet hier je Azure App client-ID en een backend die de
+  // Xbox Live → Minecraft-token-uitwisseling doet (dat kan niet veilig in de browser).
+  msClientId: '',
+  authBackend: '',          // bijv. 'https://api.elysiummc.nl/auth/callback'
+  // Voor echte betalingen: koppel een Tebex-webstore (levert automatisch in-game).
+  tebexStore: '',           // bijv. 'https://elysium.tebex.io'
+};
+
+const RANKS = [
+  {id:'ridder', name:'RIDDER', color:'#3f9a3f', price:4.99, perks:['Prefix [Ridder] in chat','3 homes (i.p.v. 1)','/kit ridder elke 3 dagen','/hat & /workbench','1 extra claim-blok per 10 min']},
+  {id:'baron', name:'BARON', color:'#2f6fd1', price:9.99, perks:['Alles van Ridder','5 homes','/craft, /enderchest','/kit baron elke 2 dagen','Gekleurde chat','2x Rare Key per maand'], newp:['Gekleurde chat']},
+  {id:'hertog', name:'HERTOG', color:'#a43fd1', price:19.99, popular:true, perks:['Alles van Baron','10 homes','/feed & /nick','/kit hertog dagelijks','Particle trails','Toegang tot /pv (vaults)','4x Epic Key per maand'], newp:['Particle trails']},
+  {id:'koning', name:'KONING', color:'#d1a62f', price:34.99, perks:['Alles van Hertog','Onbeperkt homes','/fly in je eigen claims','/kit koning dagelijks','Eigen pet + 5 hoeden','Prioriteit in de wachtrij','2x Legendary Key per maand'], newp:['/fly in je eigen claims']},
+];
+const COMPARE = [
+  ['Homes','1','3','5','10','∞'],['Chat-kleur','✗','✗','✓','✓','✓'],['/hat & /workbench','✗','✓','✓','✓','✓'],
+  ['/craft & /enderchest','✗','✗','✓','✓','✓'],['/nick & /feed','✗','✗','✗','✓','✓'],['Particle trails','✗','✗','✗','✓','✓'],
+  ['/fly in claims','✗','✗','✗','✗','✓'],['Wachtrij-prioriteit','✗','✗','✗','✗','✓'],['Maandelijkse keys','–','–','2 Rare','4 Epic','2 Legendary'],
+];
+const KEYS = [
+  {id:'common', name:'Common Key', color:'#9e9e9e', price:0.99, loot:'IJzer, voedsel, 500–2.000 coins, Efficiency III-boeken'},
+  {id:'rare', name:'Rare Key', color:'#3c8dde', price:1.99, loot:'Diamanten, Mending, 5.000 coins, kans op custom enchant'},
+  {id:'epic', name:'Epic Key', color:'#a142e0', price:3.99, loot:'Netherite scrap, Epic enchants, spawner-kans, cosmetische hoed'},
+  {id:'legendary', name:'Legendary Key', color:'#f0a020', price:7.99, loot:'Netherite gear, Legendary enchants, spawners, kans op Hertog-rank!'},
+];
+const STAFF = [['Owner','#d14a4a'],['Admin','#d1822f'],['Moderator','#2f9ad1'],['Builder','#3fae5a']]
+  .map(([r,c],i)=>({name:['Steve','Alex','Notch','jeb_'][i],role:r,color:c}));
+const SPLASH = ['Nu met custom enchants!','100% niet pay-to-win!','Ook op Bedrock!','Join de Discord!','Gemaakt met ❤','Meer dan 12.000 spelers!','Probeer /trade!'];
+
+/* ================= STATE ================= */
+const $ = s => document.querySelector(s);
+let user = JSON.parse(localStorage.getItem('ely_user')||'null');
+let cart = JSON.parse(localStorage.getItem('ely_cart')||'[]');
+const keyQty = {};
+const eur = n => '€'+n.toFixed(2).replace('.',',');
+const head = (n,s=64) => `https://mc-heads.net/avatar/${encodeURIComponent(n)}/${s}`;
+
+/* ================= RENDER ================= */
+$('#ip').textContent = CONFIG.ip;
+$('#splash').textContent = SPLASH[Math.floor(Math.random()*SPLASH.length)];
+
+$('#rankGrid').innerHTML = RANKS.map(r=>`
+  <div class="panel rank">
+    <div class="head" style="background:linear-gradient(${r.color}33,transparent)">
+      ${r.popular?'<div class="ribbon">★ MEEST GEKOZEN</div>':''}
+      <div class="tag" style="background:${r.color}">${r.name}</div>
+      <div class="price">${eur(r.price)} <small>eenmalig</small></div>
+    </div>
+    <ul>${r.perks.map(p=>`<li class="${(r.newp||[]).includes(p)?'new':''}">${p}</li>`).join('')}</ul>
+    <div class="foot"><button class="btn sm" onclick="showRank('${r.id}')">INFO</button><button class="btn sm gold" onclick="add('rank','${r.id}',1)">KOPEN</button></div>
+  </div>`).join('');
+
+$('#cmp').innerHTML = `<tr><th>Voordeel</th><th>Speler</th>${RANKS.map(r=>`<th style="color:${r.color}">${r.name}</th>`).join('')}</tr>`+
+  COMPARE.map(row=>`<tr>${row.map((c,i)=>`<td class="${c==='✓'?'yes':c==='✗'?'no':''}">${c}</td>`).join('')}</tr>`).join('');
+
+function renderKeys(){
+  $('#keyGrid').innerHTML = KEYS.map(k=>{ keyQty[k.id] ??= 1; return `
+  <div class="panel key">
+    <div class="chest" style="background:${k.color}"></div>
+    <h3 style="color:${k.color}">${k.name}</h3>
+    <p class="loot">${k.loot}</p>
+    <div class="pix" style="font-size:16px">${eur(k.price*keyQty[k.id])}</div>
+    <div class="qty"><button onclick="kq('${k.id}',-1)">−</button><span>${keyQty[k.id]}</span><button onclick="kq('${k.id}',1)">+</button></div>
+    <button class="btn gold sm" style="width:100%;justify-content:center" onclick="add('key','${k.id}',keyQty['${k.id}'])">IN WINKELMAND</button>
+  </div>`}).join('');
+}
+function kq(id,d){ keyQty[id]=Math.max(1,Math.min(64,keyQty[id]+d)); renderKeys(); }
+renderKeys();
+
+$('#staffGrid').innerHTML = STAFF.map(s=>`<div class="panel staff"><img src="${head(s.name,72)}" alt=""><div class="pix" style="font-size:11px">${s.name}</div><div class="r" style="color:${s.color}">${s.role.toUpperCase()}</div></div>`).join('');
+
+document.querySelectorAll('.tabs .btn').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs .btn').forEach(x=>x.classList.toggle('on',x===b));
+  $('#tab-ranks').hidden = b.dataset.tab!=='ranks'; $('#tab-keys').hidden = b.dataset.tab!=='keys';
+});
+
+/* ================= ACCOUNT ================= */
+function renderAcct(){
+  $('#acct').innerHTML = user
+    ? `<img src="${head(user.name,36)}" alt=""><span class="name pix" style="font-size:10px">${user.name}</span><button class="btn sm" onclick="logout()">UIT</button>`
+    : `<button class="btn sm gold" onclick="openOv('loginOv')">🔑 INLOGGEN</button>`;
+}
+let pvT;
+$('#uname').addEventListener('input',e=>{
+  clearTimeout(pvT); const v=e.target.value.trim();
+  pvT=setTimeout(()=>{ $('#pv').innerHTML = /^[A-Za-z0-9_]{3,16}$/.test(v)
+    ? `<img src="https://mc-heads.net/body/${encodeURIComponent(v)}/64" alt=""><div><div class="pix" style="font-size:12px">${v}</div><div class="small">Ben jij dit?</div></div>` : ''; },350);
+});
+$('#uname').addEventListener('keydown',e=>{ if(e.key==='Enter') nameLogin(); });
+function nameLogin(){
+  let v=$('#uname').value.trim();
+  if(!/^[A-Za-z0-9_]{3,16}$/.test(v)) return toast('Ongeldige naam','3–16 tekens: letters, cijfers of _');
+  if($('#bedrock').checked) v='.'+v;
+  user={name:v,method:'name'}; localStorage.setItem('ely_user',JSON.stringify(user));
+  closeOv('loginOv'); renderAcct(); toast('Welkom, '+v+'!','Je bent ingelogd');
+}
+function msLogin(){
+  if(!CONFIG.msClientId || !CONFIG.authBackend)
+    return toast('Microsoft-login nog niet gekoppeld','Vul msClientId + authBackend in de CONFIG in');
+  const p=new URLSearchParams({client_id:CONFIG.msClientId,response_type:'code',redirect_uri:CONFIG.authBackend,scope:'XboxLive.signin offline_access',prompt:'select_account'});
+  location.href='https://login.microsoftonline.com/consumers/oauth2/v2.0/authorize?'+p;
+}
+function logout(){ user=null; localStorage.removeItem('ely_user'); renderAcct(); toast('Uitgelogd',''); }
+
+/* ================= RANK DETAIL ================= */
+function showRank(id){
+  const r=RANKS.find(x=>x.id===id);
+  $('#detail').innerHTML=`<button class="btn sm x" onclick="closeOv('detailOv')">✕</button>
+    <div class="tag pix" style="background:${r.color};display:inline-block;padding:8px 12px;border:3px solid #000;font-size:14px;margin-bottom:16px">${r.name}</div>
+    <p class="small">Zo ziet je naam eruit in de chat:</p>
+    <p style="background:#000a;padding:10px;margin:8px 0 18px;border:2px solid #000"><span style="color:${r.color}">[${r.name[0]+r.name.slice(1).toLowerCase()}]</span> ${user?user.name:'JouwNaam'}<span style="color:#aaa">: hoi allemaal!</span></p>
+    <h3 style="font-size:11px">Wat krijg je?</h3>
+    <ul style="padding-left:20px;margin-bottom:18px">${r.perks.map(p=>`<li>${p}</li>`).join('')}</ul>
+    <p class="small">Eenmalige betaling, rank blijft permanent. Upgraden kan later: je betaalt alleen het verschil.</p><br>
+    <button class="btn gold" style="width:100%;justify-content:center" onclick="add('rank','${r.id}',1);closeOv('detailOv')">KOOP VOOR ${eur(r.price)}</button>`;
+  openOv('detailOv');
+}
+
+/* ================= CART ================= */
+function find(type,id){ return (type==='rank'?RANKS:KEYS).find(x=>x.id===id); }
+function add(type,id,q){
+  if(type==='rank'){ cart=cart.filter(c=>c.type!=='rank'); }
+  const ex=cart.find(c=>c.type===type&&c.id===id);
+  ex? ex.q+=q : cart.push({type,id,q});
+  save(); toast('Toegevoegd!', find(type,id).name+(q>1?' ×'+q:''));
+}
+function rm(i){ cart.splice(i,1); save(); }
+function save(){ localStorage.setItem('ely_cart',JSON.stringify(cart)); renderCart(); }
+function renderCart(){
+  let t=0;
+  $('#items').innerHTML = cart.length ? cart.map((c,i)=>{ const it=find(c.type,c.id); const s=it.price*c.q; t+=s;
+    return `<div class="item"><div><div class="pix" style="font-size:10px;color:${it.color}">${it.name}${c.q>1?' ×'+c.q:''}</div><div class="small">${c.type==='rank'?'Rank · permanent':'Crate key'}</div></div><div style="display:flex;gap:10px;align-items:center">${eur(s)}<button class="rm" onclick="rm(${i})">✕</button></div></div>`}).join('')
+    : '<p class="small" style="padding:30px 0;text-align:center">Je winkelmand is leeg.<br>Ga naar de store!</p>';
+  $('#total').textContent=eur(t);
+  $('#cartN').textContent=cart.reduce((a,c)=>a+c.q,0);
+}
+function openCart(){ $('#cart').classList.add('show'); $('#cartOv').classList.add('show'); }
+function closeCart(){ $('#cart').classList.remove('show'); $('#cartOv').classList.remove('show'); }
+function checkout(){
+  if(!cart.length) return toast('Winkelmand is leeg','');
+  if(!user){ closeCart(); openOv('loginOv'); return toast('Log eerst in','Zodat we weten aan wie we leveren'); }
+  if(CONFIG.tebexStore) return location.href = CONFIG.tebexStore+'/checkout?ign='+encodeURIComponent(user.name);
+  toast('Betaalprovider nog niet gekoppeld','Vul tebexStore in de CONFIG in om echt te verkopen');
+}
+
+/* ================= MISC ================= */
+function openOv(id){ $('#'+id).classList.add('show'); if(id==='loginOv') setTimeout(()=>$('#uname').focus(),50); }
+function closeOv(id){ $('#'+id).classList.remove('show'); }
+document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{ if(e.target===o && o.id!=='cartOv') closeOv(o.id); }));
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeOv('loginOv'); closeOv('detailOv'); closeCart(); }});
+let tT; function toast(a,b){ const t=$('#toast'); t.innerHTML=a+(b?`<small>${b}</small>`:''); t.classList.add('show'); clearTimeout(tT); tT=setTimeout(()=>t.classList.remove('show'),2600); }
+function copyIp(){ navigator.clipboard?.writeText(CONFIG.ip); toast('IP gekopieerd!',CONFIG.ip); }
+document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>$('#links').classList.remove('open')));
+
+// Live spelersaantal via publieke status-API
+fetch('https://api.mcsrvstat.us/3/'+CONFIG.ip).then(r=>r.json()).then(d=>{
+  $('#online').textContent = d.online ? `${d.players.online}/${d.players.max} spelers online` : 'Server offline';
+}).catch(()=>$('#online').textContent='Status onbekend');
+
+renderAcct(); renderCart();
+</script>
+</body>
+</html>
