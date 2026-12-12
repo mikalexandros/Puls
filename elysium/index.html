@@ -161,6 +161,17 @@ footer a:hover{color:var(--text)}
  .span2{grid-column:auto!important}
 }
 @media (max-width:480px){nav .wrap{gap:8px}.logo{font-size:15px}.logo .cube{width:24px;height:24px}#acct .btn{padding:8px 10px}}
+.lootlist{list-style:none;text-align:left;margin:14px 0 6px;font-size:13px}
+.lootlist li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);color:#d5d9e6;position:relative}
+.lootlist li b{color:var(--muted);font-weight:600}
+.lootlist.big{font-size:14px}.lootlist.big li{padding:9px 0 12px}
+.lootlist li i{position:absolute;left:0;bottom:3px;height:3px;border-radius:3px;opacity:.7}
+.linkbtn{background:none;border:none;color:var(--accent2);font:600 13px var(--font);cursor:pointer;margin-bottom:12px}
+.kprice{font-size:24px;font-weight:800}.kprice s{font-size:15px;color:var(--muted);font-weight:500}
+.bund{display:flex;gap:6px;margin-bottom:12px}.bund button{flex:1;padding:7px 0;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--text);font:600 13px var(--font);cursor:pointer}
+.bund button.on{border-color:var(--accent);background:#8b7cf61a}.bund em{font-style:normal;color:var(--green);font-size:11px}
+.chest::before{content:none!important}
+.how{counter-reset:s}.how .feature h3::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#8b7cf622;color:var(--accent2);font-size:13px;margin-right:10px}
 </style>
 </head>
 <body>
@@ -171,6 +182,7 @@ footer a:hover{color:var(--text)}
     <div class="links" id="links">
       <a href="#home">Home</a>
       <a href="#features">Server</a>
+      <a href="#start">Beginnen</a>
       <a href="#store">Store</a>
       <a href="#info">Info</a>
       <a href="#faq">FAQ</a>
@@ -185,7 +197,7 @@ footer a:hover{color:var(--text)}
   <div class="wrap">
     <div class="badge"><span class="dot"></span><span id="splash"></span></div>
     <h1>Elysium</h1>
-    <p class="lead">Een survival-wereld waar je samen bouwt, handelt en avonturen beleeft. Jouw verhaal begint hier.</p>
+    <p class="lead">Een roleplay-server zonder geld of grind. Bouw je kasteel, start je dorp, kies je rol en schrijf samen het verhaal van Elysium.</p>
     <div class="ipbox"><code id="ip">play.elysiummc.nl</code><button class="btn gold" onclick="copyIp()">Kopieer IP</button></div>
     <div class="status">
       <div class="chip"><span class="dot"></span><span id="online">… spelers online</span></div>
@@ -197,21 +209,33 @@ footer a:hover{color:var(--text)}
 
 <section id="features">
   <div class="wrap">
-    <div class="sec-title"><h2>Waarom <span>Elysium</span>?</h2><p>Alles wat een goede SMP nodig heeft, en meer.</p></div>
+    <div class="sec-title"><h2>Waarom <span>Elysium</span>?</h2><p>Hier draait het om creativiteit en roleplay, niet om wie het rijkst is.</p></div>
     <div class="grid g3">
-      <div class="panel feature"><div class="ico" style="background:#3d8a22">🌲</div><h3>Pure Survival</h3><p>Vanilla-gevoel met handige extra's. Geen pay-to-win: ranks geven gemak en cosmetics, geen oneerlijk voordeel.</p></div>
-      <div class="panel feature"><div class="ico" style="background:#b8891a">💰</div><h3>Spelers-economie</h3><p>Open je eigen shop, handel op de markt en verdien coins met jobs. Prijzen bepaald door de spelers.</p></div>
-      <div class="panel feature"><div class="ico" style="background:#2f5fb8">🛡️</div><h3>Land Claims</h3><p>Bescherm je basis met claims. Nodig vrienden uit en stel zelf in wie wat mag doen.</p></div>
-      <div class="panel feature"><div class="ico" style="background:#8a2fb8">✨</div><h3>Custom Enchants</h3><p>Meer dan 40 unieke enchants die je vindt in crates, dungeons en via de enchant-tafel.</p></div>
-      <div class="panel feature"><div class="ico" style="background:#b82f2f">⚔️</div><h3>Events & Bosses</h3><p>Wekelijkse events, seizoensbosses en bouwwedstrijden met echte prijzen.</p></div>
-      <div class="panel feature"><div class="ico" style="background:#2fb89a">💬</div><h3>Actieve Community</h3><p>Vriendelijke staff, een gezellige Discord en een anti-cheat die zijn werk doet.</p></div>
+      <div class="panel feature"><div class="ico">🏰</div><h3>Bouwen zonder grenzen</h3><p>Kastelen, dorpen, havens of een geheime toren. Je bouwt wat je wilt, in je eigen tempo en in je eigen stijl.</p></div>
+      <div class="panel feature"><div class="ico">🎭</div><h3>Echte roleplay</h3><p>Speel een smid, herbergier, ridder of boer. Geef je personage een naam met /nick en speel je verhaal uit met anderen.</p></div>
+      <div class="panel feature"><div class="ico">🚫</div><h3>Geen geld, geen grind</h3><p>Er is geen economie en er zijn geen shops. Niemand kan zich rijk kopen: wat telt is wat je bouwt en samen speelt.</p></div>
+      <div class="panel feature"><div class="ico">🛡️</div><h3>Veilige claims</h3><p>Bescherm je bouwwerk met een claim en bepaal zelf wie er mee mag bouwen.</p></div>
+      <div class="panel feature"><div class="ico">🏆</div><h3>Events & bouwwedstrijden</h3><p>Wekelijkse thema-wedstrijden, toernooien en verhaallijnen die door het team worden geleid.</p></div>
+      <div class="panel feature"><div class="ico">💬</div><h3>Gezellige community</h3><p>Een vriendelijk team en een actieve Discord waar je bouwers en roleplay-vrienden vindt.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="start" class="how" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-title"><h2>Zo <span>begin</span> je</h2><p>In vier stappen van nieuwkomer naar bewoner van Elysium.</p></div>
+    <div class="grid g4">
+      <div class="panel feature"><h3>Join de server</h3><p>Verbind met het IP en kom aan op spawn, het hart van Elysium.</p></div>
+      <div class="panel feature"><h3>Kies je rol</h3><p>Boer, smid, ridder, bard? Bedenk een personage en geef het een naam.</p></div>
+      <div class="panel feature"><h3>Claim je plek</h3><p>Zoek een mooi stuk land en claim het met de gouden schep.</p></div>
+      <div class="panel feature"><h3>Bouw & speel</h3><p>Bouw je huis of kasteel en speel samen met anderen je verhaal uit.</p></div>
     </div>
   </div>
 </section>
 
 <section id="store" class="dirtbg">
   <div class="wrap">
-    <div class="sec-title"><h2>De <span>Store</span></h2><p>Steun de server en krijg er iets moois voor terug. Alle aankopen zijn permanent tenzij anders vermeld.</p></div>
+    <div class="sec-title"><h2>De <span>Store</span></h2><p>Alles is cosmetisch of bouwgemak en niks geeft een oneerlijk voordeel. Ranks zijn eenmalig en permanent.</p></div>
     <div class="tabwrap"><div class="tabs">
       <button class="btn on" data-tab="ranks">Ranks</button>
       <button class="btn" data-tab="keys">Crate keys</button>
@@ -229,9 +253,9 @@ footer a:hover{color:var(--text)}
     <div class="sec-title"><h2>Server <span>Info</span></h2><p>Alles wat je moet weten voor je joint.</p></div>
     <div class="stats">
       <div class="panel stat"><b>2024</b>Online sinds</div>
-      <div class="panel stat"><b>12.000+</b>Unieke spelers</div>
+      <div class="panel stat"><b>0</b>Geld of shops</div>
       <div class="panel stat"><b>24/7</b>Uptime</div>
-      <div class="panel stat"><b>NL/BE</b>Servers in Amsterdam</div>
+      <div class="panel stat"><b>7</b>Teamleden</div>
     </div>
     <div class="grid g3" style="align-items:start">
       <div class="panel" class="span2" style="grid-column:span 2;min-width:0">
@@ -240,9 +264,9 @@ footer a:hover{color:var(--text)}
           <li><b>01</b>Respecteer iedereen. Geen schelden, discriminatie of bedreigingen.</li>
           <li><b>02</b>Geen hacks, x-ray, auto-clickers of andere oneerlijke mods.</li>
           <li><b>03</b>Griefen en stelen buiten PvP-zones is verboden.</li>
-          <li><b>04</b>Geen lag-machines of overdreven grote farms.</li>
+          <li><b>04</b>Blijf in je rol tijdens roleplay en respecteer andermans verhaal.</li>
           <li><b>05</b>Geen reclame voor andere servers.</li>
-          <li><b>06</b>Scammen bij handel = ban. Gebruik /trade voor veilige ruil.</li>
+          <li><b>06</b>Bouw niet te dicht bij andermans claim zonder toestemming.</li>
           <li><b>07</b>Bugs gevonden? Meld ze in Discord, misbruik ze niet.</li>
         </ul>
       </div>
@@ -250,7 +274,7 @@ footer a:hover{color:var(--text)}
         <h3 class="pix" style="font-size:13px;color:var(--gold);margin-bottom:14px">Zo join je</h3>
         <p><b>Java:</b> Multiplayer → Server toevoegen → <code class="pix" style="font-size:10px">play.elysiummc.nl</code></p><br>
         <p><b>Bedrock:</b> Servers → Server toevoegen → zelfde IP, poort <code class="pix" style="font-size:10px">19132</code></p><br>
-        <p class="small">Tip: typ <b>/help</b> in-game voor alle commando's en <b>/kit starter</b> voor je startspullen.</p><br>
+        <p class="small">Tip: typ <b>/help</b> in-game voor alle commando's en <b>/claim</b> om je land te beschermen.</p><br>
         <a class="btn green" href="#" onclick="toast('Discord-link','Vervang deze link door je eigen invite');return false">Join Discord</a>
       </div>
     </div>
@@ -265,7 +289,9 @@ footer a:hover{color:var(--text)}
     <div class="sec-title"><h2>Veelgestelde <span>vragen</span></h2></div>
     <div class="panel faq">
       <details><summary>Is Elysium gratis?</summary><p>Ja! Iedereen kan gratis spelen. De store is volledig optioneel en helpt ons de servers te betalen.</p></details>
-      <details><summary>Is het pay-to-win?</summary><p>Nee. Ranks geven gemak (meer homes, /craft, /hat) en cosmetics. Gear en economie blijven eerlijk.</p></details>
+      <details><summary>Is het pay-to-win?</summary><p>Nee. Er is geen geld en er zijn geen shops. Ranks en keys geven alleen bouwgemak en cosmetics.</p></details>
+      <details><summary>Wat is roleplay precies?</summary><p>Je speelt een personage, zoals een smid, ridder of herbergier, en speelt verhalen uit met andere spelers. Je hoeft geen ervaring te hebben: kijk gewoon rond en doe mee.</p></details>
+      <details><summary>Wat zit er in de keys?</summary><p>Bouwmateriaal, decoratie, kostuums en cosmetics. Klik in de store op "Bekijk alle beloningen" voor de exacte kansen per key.</p></details>
       <details><summary>Hoe log ik in op de website?</summary><p>Klik op "Inloggen" en kies "Inloggen met Microsoft" (aanbevolen) of vul je Minecraft-gebruikersnaam in. Zo weten we op welk account je aankopen geleverd moeten worden.</p></details>
       <details><summary>Ik heb iets gekocht maar niks gekregen.</summary><p>Leveringen duren maximaal 5 minuten. Wees online in-game. Nog steeds niks? Open een ticket in Discord met je bestel-ID.</p></details>
       <details><summary>Kan ik een rank upgraden?</summary><p>Ja. Je betaalt alleen het verschil tussen je huidige en nieuwe rank. Dat wordt automatisch berekend bij het afrekenen.</p></details>
@@ -278,7 +304,7 @@ footer a:hover{color:var(--text)}
   <div class="wrap">
     <div class="cols">
       <div><a href="#top" class="logo" style="margin-bottom:12px"><span class="cube"></span>Elysium</a>
-        <p>De gezelligste survival-server van de Benelux. Bouwen, handelen en avontuur, samen.</p></div>
+        <p>Een roleplay- en bouwserver voor iedereen. Geen geld, alleen creativiteit.</p></div>
       <div><h4>Navigatie</h4><a href="#store">Store</a><a href="#info">Regels</a><a href="#faq">FAQ</a></div>
       <div><h4>Support</h4><a href="#faq">Hulp bij aankopen</a><a href="#">Algemene voorwaarden</a><a href="#">Privacy</a></div>
     </div>
@@ -332,25 +358,42 @@ const CONFIG = {
 };
 
 const RANKS = [
-  {id:'ridder', name:'RIDDER', color:'#3f9a3f', price:4.99, perks:['Prefix [Ridder] in chat','3 homes (i.p.v. 1)','/kit ridder elke 3 dagen','/hat & /workbench','1 extra claim-blok per 10 min']},
-  {id:'baron', name:'BARON', color:'#2f6fd1', price:9.99, perks:['Alles van Ridder','5 homes','/craft, /enderchest','/kit baron elke 2 dagen','Gekleurde chat','2x Rare Key per maand'], newp:['Gekleurde chat']},
-  {id:'hertog', name:'HERTOG', color:'#a43fd1', price:19.99, popular:true, perks:['Alles van Baron','10 homes','/feed & /nick','/kit hertog dagelijks','Particle trails','Toegang tot /pv (vaults)','4x Epic Key per maand'], newp:['Particle trails']},
-  {id:'koning', name:'KONING', color:'#d1a62f', price:34.99, perks:['Alles van Hertog','Onbeperkt homes','/fly in je eigen claims','/kit koning dagelijks','Eigen pet + 5 hoeden','Prioriteit in de wachtrij','2x Legendary Key per maand'], newp:['/fly in je eigen claims']},
+  {id:'rakker', name:'RAKKER', color:'#34d399', price:1.49, tagline:'Voor de beginnende avonturier',
+   perks:['[Rakker] prefix in chat','3 homes (i.p.v. 1)','/hat: zet elk blok op je hoofd','/sit en /lay voor betere roleplay','Grotere claim: +2.000 blokken']},
+  {id:'knakker', name:'KNAKKER', color:'#60a5fa', price:2.99, tagline:'Meer vrijheid bij het bouwen',
+   perks:['Alles van Rakker','6 homes','/workbench en /craft overal','/nick: een roleplay-naam','Gekleurde chat','1x Decoratie Key per maand'], newp:['/nick: een roleplay-naam']},
+  {id:'bikkel', name:'BIKKEL', color:'#a78bfa', price:4.99, popular:true, tagline:'Voor de echte bouwer',
+   perks:['Alles van Knakker','10 homes','Head Database: 40.000+ decor-hoofden','Armor Stand Editor','/ptime en /pweather: jouw eigen dag en weer','Particle trails','2x Kostuum Key per maand'], newp:['Head Database: 40.000+ decor-hoofden']},
+  {id:'kanjer', name:'KANJER', color:'#f4c25b', price:7.99, tagline:'De ultieme Elysium-ervaring',
+   perks:['Alles van Bikkel','Onbeperkt homes','/fly in je eigen claims','Bouwhulp: //set en //replace in je eigen claim','Eigen pet en 5 cosmetische hoeden','Voorrang in de wachtrij','1x Legende Key per maand'], newp:['Bouwhulp: //set en //replace in je eigen claim']},
 ];
 const COMPARE = [
-  ['Homes','1','3','5','10','∞'],['Chat-kleur','✗','✗','✓','✓','✓'],['/hat & /workbench','✗','✓','✓','✓','✓'],
-  ['/craft & /enderchest','✗','✗','✓','✓','✓'],['/nick & /feed','✗','✗','✗','✓','✓'],['Particle trails','✗','✗','✗','✓','✓'],
-  ['/fly in claims','✗','✗','✗','✗','✓'],['Wachtrij-prioriteit','✗','✗','✗','✗','✓'],['Maandelijkse keys','–','–','2 Rare','4 Epic','2 Legendary'],
+  ['Homes','1','3','6','10','∞'],['Claimgrootte','5k','7k','10k','15k','25k'],['/hat, /sit, /lay','✗','✓','✓','✓','✓'],
+  ['/craft & /workbench','✗','✗','✓','✓','✓'],['/nick (roleplay-naam)','✗','✗','✓','✓','✓'],['Gekleurde chat','✗','✗','✓','✓','✓'],
+  ['Head Database','✗','✗','✗','✓','✓'],['Armor Stand Editor','✗','✗','✗','✓','✓'],['Particle trails','✗','✗','✗','✓','✓'],
+  ['/fly in claims','✗','✗','✗','✗','✓'],['Bouwhulp (//set)','✗','✗','✗','✗','✓'],['Keys per maand','–','–','1 Decoratie','2 Kostuum','1 Legende'],
 ];
 const KEYS = [
-  {id:'common', name:'Common Key', color:'#9e9e9e', price:0.99, loot:'IJzer, voedsel, 500–2.000 coins, Efficiency III-boeken'},
-  {id:'rare', name:'Rare Key', color:'#3c8dde', price:1.99, loot:'Diamanten, Mending, 5.000 coins, kans op custom enchant'},
-  {id:'epic', name:'Epic Key', color:'#a142e0', price:3.99, loot:'Netherite scrap, Epic enchants, spawner-kans, cosmetische hoed'},
-  {id:'legendary', name:'Legendary Key', color:'#f0a020', price:7.99, loot:'Netherite gear, Legendary enchants, spawners, kans op Hertog-rank!'},
+  {id:'bouw', name:'Bouwers Key', icon:'🧱', color:'#94a3b8', price:0.49, desc:'Bergen bouwmateriaal om meteen mee aan de slag te gaan.',
+   loot:[['64x Deepslate tiles of bricks',30],['64x Gekleurde terracotta',25],['32x Glas in een willekeurige kleur',20],['16x Lantaarns & kettingen',15],['Gouden schep (claim-tool)',7],['Zeldzaam: 8x Copper bulbs',3]]},
+  {id:'decor', name:'Decoratie Key', icon:'🪴', color:'#34d399', price:0.79, desc:'Maak van je huis of kasteel een thuis.',
+   loot:[['3 decor-hoofden (meubels, planten)',30],['Bloempotten-set',22],['Schilderijen-pakket',18],['Banners met patroon',15],['Bannerpatroon: Elysium-wapen',10],['Zeldzaam: Animated campfire',5]]},
+  {id:'kostuum', name:'Kostuum Key', icon:'🎭', color:'#a78bfa', price:1.29, desc:'Kleding en uitstraling voor je roleplay-personage.',
+   loot:[['Gekleurd leren kostuum',28],['Cosmetische hoed (boer, smid, bard…)',25],['Chat-titel (Herbergier, Smid, Ridder…)',20],['Particle-effect voor 7 dagen',15],['Mantel / cape-cosmetic',9],['Zeldzaam: Kroon-hoed',3]]},
+  {id:'legende', name:'Legende Key', icon:'👑', color:'#f4c25b', price:1.99, desc:'De zeldzaamste beloningen van Elysium.',
+   loot:[['Permanente particle trail',28],['Eigen pet (vos, uil, draakje…)',24],['Unieke chat-titel naar keuze',20],['5 Decoratie Keys',15],['Gratis upgrade naar Rakker',10],['Zeldzaam: Bikkel-rank!',3]]},
 ];
-const STAFF = [['Owner','#d14a4a'],['Admin','#d1822f'],['Moderator','#2f9ad1'],['Builder','#3fae5a']]
-  .map(([r,c],i)=>({name:['Steve','Alex','Notch','jeb_'][i],role:r,color:c}));
-const SPLASH = ['Nu met custom enchants!','100% niet pay-to-win!','Ook op Bedrock!','Join de Discord!','Gemaakt met ❤','Meer dan 12.000 spelers!','Probeer /trade!'];
+const BUNDLES = {bouw:[[5,0.10],[10,0.20]],decor:[[5,0.10],[10,0.20]],kostuum:[[5,0.10],[10,0.20]],legende:[[5,0.10],[10,0.20]]};
+const STAFF = [
+  {name:'Sander', mc:'Sander', role:'Owner', color:'#f87171'},
+  {name:'Rijn', mc:'Rijn', role:'Owner', color:'#f87171'},
+  {name:'XMXB Max', mc:'XMXB_Max', role:'Admin', color:'#fb923c'},
+  {name:'Vedde', mc:'Vedde', role:'Moderator', color:'#60a5fa'},
+  {name:'Koen', mc:'Koen', role:'Bouwer', color:'#34d399'},
+  {name:'Svenny', mc:'Svenny', role:'Helper', color:'#2dd4bf'},
+  {name:'Mikados63', mc:'Mikados63', role:'Creator', color:'#e879f9'},
+];
+const SPLASH = ['Roleplay & bouwen','Bouw je eigen kasteel','Geen geld, alleen creativiteit','Ook op Bedrock','Wekelijkse bouwwedstrijden','Schrijf je eigen verhaal'];
 
 /* ================= STATE ================= */
 const $ = s => document.querySelector(s);
@@ -369,7 +412,7 @@ $('#rankGrid').innerHTML = RANKS.map(r=>`
     <div class="head" style="background:linear-gradient(${r.color}33,transparent)">
       ${r.popular?'<div class="ribbon">Populair</div>':''}
       <div class="tag" style="color:${r.color}">${r.name}</div>
-      <div class="price">${eur(r.price)} <small>eenmalig</small></div>
+      <div class="price">${eur(r.price)} <small>eenmalig</small></div><div class="small">${r.tagline}</div>
     </div>
     <ul>${r.perks.map(p=>`<li class="${(r.newp||[]).includes(p)?'new':''}">${p}</li>`).join('')}</ul>
     <div class="foot"><button class="btn sm" onclick="showRank('${r.id}')">Details</button><button class="btn sm gold" onclick="add('rank','${r.id}',1)">Kopen</button></div>
@@ -378,21 +421,35 @@ $('#rankGrid').innerHTML = RANKS.map(r=>`
 $('#cmp').innerHTML = `<tr><th>Voordeel</th><th>Speler</th>${RANKS.map(r=>`<th style="color:${r.color}">${r.name}</th>`).join('')}</tr>`+
   COMPARE.map(row=>`<tr>${row.map((c,i)=>`<td class="${c==='✓'?'yes':c==='✗'?'no':''}">${c}</td>`).join('')}</tr>`).join('');
 
+function keyPrice(k,q){ const b=(BUNDLES[k.id]||[]).filter(x=>q>=x[0]).pop(); return k.price*q*(1-(b?b[1]:0)); }
 function renderKeys(){
-  $('#keyGrid').innerHTML = KEYS.map(k=>{ keyQty[k.id] ??= 1; return `
+  $('#keyGrid').innerHTML = KEYS.map(k=>{ keyQty[k.id] ??= 1; const q=keyQty[k.id], full=k.price*q, p=keyPrice(k,q); return `
   <div class="panel key">
-    <div class="chest" style="background:${k.color}22"></div>
+    <div class="chest" style="background:${k.color}22">${k.icon}</div>
     <h3 style="color:${k.color}">${k.name}</h3>
-    <p class="loot">${k.loot}</p>
-    <div class="pix" style="font-size:16px">${eur(k.price*keyQty[k.id])}</div>
-    <div class="qty"><button onclick="kq('${k.id}',-1)">−</button><span>${keyQty[k.id]}</span><button onclick="kq('${k.id}',1)">+</button></div>
-    <button class="btn gold sm" style="width:100%;justify-content:center" onclick="add('key','${k.id}',keyQty['${k.id}'])">In winkelmand</button>
+    <p class="loot">${k.desc}</p>
+    <ul class="lootlist">${k.loot.slice(0,3).map(([n,c])=>`<li><span>${n}</span><b>${c}%</b></li>`).join('')}</ul>
+    <button class="linkbtn" onclick="showKey('${k.id}')">Bekijk alle ${k.loot.length} beloningen →</button>
+    <div class="kprice">${p<full?`<s>${eur(full)}</s> `:''}${eur(p)}</div>
+    <div class="qty"><button onclick="kq('${k.id}',-1)">−</button><span>${q}</span><button onclick="kq('${k.id}',1)">+</button></div>
+    <div class="bund">${[1,5,10].map(n=>`<button class="${q===n?'on':''}" onclick="keyQty['${k.id}']=${n};renderKeys()">${n}x${n>1?` <em>-${n===5?10:20}%</em>`:''}</button>`).join('')}</div>
+    <button class="btn gold sm" style="width:100%" onclick="add('key','${k.id}',keyQty['${k.id}'])">In winkelmand</button>
   </div>`}).join('');
+}
+function showKey(id){
+  const k=KEYS.find(x=>x.id===id);
+  $('#detail').innerHTML=`<button class="btn sm x" onclick="closeOv('detailOv')">✕</button>
+    <div class="chest" style="background:${k.color}22;margin:0 0 14px">${k.icon}</div>
+    <h3 style="color:${k.color};margin-bottom:6px">${k.name}</h3><p class="small" style="margin-bottom:16px">${k.desc} Open je key bij de crates op spawn.</p>
+    <ul class="lootlist big">${k.loot.map(([n,c])=>`<li><span>${n}</span><b>${c}%</b><i style="width:${c*3}%;background:${k.color}"></i></li>`).join('')}</ul>
+    <p class="small" style="margin:14px 0 18px">Dubbele cosmetics worden automatisch omgezet in een Bouwers Key.</p>
+    <button class="btn gold" style="width:100%" onclick="add('key','${k.id}',1);closeOv('detailOv')">1 key kopen voor ${eur(k.price)}</button>`;
+  openOv('detailOv');
 }
 function kq(id,d){ keyQty[id]=Math.max(1,Math.min(64,keyQty[id]+d)); renderKeys(); }
 renderKeys();
 
-$('#staffGrid').innerHTML = STAFF.map(s=>`<div class="panel staff"><img src="${head(s.name,72)}" alt=""><div class="pix" style="font-size:11px">${s.name}</div><div class="r" style="color:${s.color}">${s.role}</div></div>`).join('');
+$('#staffGrid').innerHTML = STAFF.map(s=>`<div class="panel staff"><img src="${head(s.mc,72)}" alt="" onerror="this.onerror=null;this.src='https://mc-heads.net/avatar/MHF_Steve/72'"><div class="pix" style="font-size:11px">${s.name}</div><div class="r" style="color:${s.color}">${s.role}</div></div>`).join('');
 
 document.querySelectorAll('.tabs .btn').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.tabs .btn').forEach(x=>x.classList.toggle('on',x===b));
@@ -453,7 +510,7 @@ function rm(i){ cart.splice(i,1); save(); }
 function save(){ localStorage.setItem('ely_cart',JSON.stringify(cart)); renderCart(); }
 function renderCart(){
   let t=0;
-  $('#items').innerHTML = cart.length ? cart.map((c,i)=>{ const it=find(c.type,c.id); const s=it.price*c.q; t+=s;
+  $('#items').innerHTML = cart.length ? cart.map((c,i)=>{ const it=find(c.type,c.id); const s=c.type==='key'?keyPrice(it,c.q):it.price*c.q; t+=s;
     return `<div class="item"><div><div class="pix" style="font-size:10px;color:${it.color}">${it.name}${c.q>1?' ×'+c.q:''}</div><div class="small">${c.type==='rank'?'Rank · permanent':'Crate key'}</div></div><div style="display:flex;gap:10px;align-items:center">${eur(s)}<button class="rm" onclick="rm(${i})">✕</button></div></div>`}).join('')
     : '<p class="small" style="padding:30px 0;text-align:center">Je winkelmand is leeg.<br>Ga naar de store!</p>';
   $('#total').textContent=eur(t);
