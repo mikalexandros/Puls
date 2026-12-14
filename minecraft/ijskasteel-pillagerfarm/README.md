@@ -33,3 +33,9 @@ kasteelmuur. In de kamer sta je in een gang en sla je naar het westen.
 - Draag een harnas of houd een schild vast: pillagers kunnen door de spleet met hun kruisboog schieten.
 - Blijf binnen 128 blokken in de buurt, anders despawnen ze. AFK in de killkamer werkt het best.
 - Pillagers met een banier (kapiteins) geven een Bad Omen-flesje. Drink het niet in je basis.
+
+## Litematica
+Liever zelf bouwen? Gebruik `ijskasteel_pillagerfarm.litematic` (map `schematics` van Litematica).
+Het schema is 25×58×25. De begane grond is laag 27 (van onderen), het midden van de toren is
+het middelste blok (12 blokken vanaf elke rand). Leg het midden op het midden van de toren, met
+de begane grond op de grond waar de toren begint. 26 lagen zitten onder de grond (de killkamer).
